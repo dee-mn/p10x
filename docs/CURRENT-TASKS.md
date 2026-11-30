@@ -9,6 +9,8 @@
 
 ## Current state
 
+- The homepage mission headline wraps between whole words while its letters reveal on scroll. The browser reflows it when the screen width changes.
+
 - The large background “Contact” on the homepage uses its original colours: translucent charcoal on desktop and light grey on mobile and tablet.
 
 - Expert Match advances through Workmanship, Team and the on-site Driver Personality Test while scrolling on phones and tablets. Reduced-motion visitors select a perspective using the tabs.

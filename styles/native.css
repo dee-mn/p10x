@@ -839,3 +839,8 @@ body.page.page-id-7411 #ui-wapper #ui-main .ui-post--title {
     padding-block: 32px;
   }
 }
+
+/* Keep the animated letters together when the homepage mission wraps. */
+#home-about .mission-word {
+  white-space: nowrap;
+}

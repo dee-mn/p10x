@@ -338,6 +338,27 @@ function p10xPrepareHeadings(headings, prepare) {
         el.classList.add('is-splitted');
         const label = el.textContent.trim();
         el.setAttribute('aria-label', label);
+        if (el.closest('#home-about .block-3faaa593')) {
+          // Let the browser reflow whole words while the letters reveal on scroll.
+          const { chars } = new SplitText(el, {
+            type: 'words,chars',
+            tag: 'span',
+            wordsClass: 'mission-word',
+            charsClass: 'ui-char'
+          });
+          gsap.fromTo(chars, { color: 'var(--ui-title-color-start)' }, {
+            color: 'var(--ui-title-color-end)',
+            stagger: 0.1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top center',
+              end: 'bottom center',
+              scrub: 0.3
+            }
+          });
+          return;
+        }
         const lines = new SplitText(el, {
           type: 'lines',
           linesClass: 'ui-line'
