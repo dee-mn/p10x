@@ -5,7 +5,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
-from urllib.request import HTTPRedirectHandler, build_opener
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 from xml.etree import ElementTree
 
 ROOT = Path('dist')
@@ -112,6 +112,11 @@ if __name__ == '__main__':
         except AssertionError as error:
             raise AssertionError(path, error.args) from error
     if origin:
+        for host, expected in [('p10x.flevor.me', 'noindex'), ('P10X.FLEVOR.ME:4189', 'noindex'), ('p10x.my', None)]:
+            for path in ['/', '/insights/', '/sitemap.xml', '/assets/images/p10x-logo.svg']:
+                request = Request(origin + path, headers={'Host': host}, method='HEAD')
+                with build_opener(Direct()).open(request, timeout=10) as result:
+                    assert result.headers.get('X-Robots-Tag') == expected, (host, path, result.headers)
         aliases = {'/tinting': '/automotive-window-tint/', '/window-film': '/architecture-tint/', '/window-tint': '/architecture-tint/'}
         aliases.update({path.removeprefix('/insights').rstrip('/'): path for path in articles
                         if ('RewriteRule ^' + path.split('/')[-2] + '(?:') in (ROOT / '.htaccess').read_text()})

@@ -1,6 +1,6 @@
 # Current tasks and handover
 
-**Updated:** 22 November 2026
+**Updated:** 1 December 2026
 **Working repository:** `dee-mn/p10x`
 **Primary branch:** `main`
 **Live origin:** https://p10x.flevor.me
@@ -8,6 +8,8 @@
 > Start here for a new chat or Codex task. This file is deliberately short: update it when work is finished or paused. The actual code and latest explicit user request override any stale note.
 
 ## Current state
+
+- Search engines should exclude the preview host `p10x.flevor.me`. Apache sends `X-Robots-Tag: noindex` for that hostname. Keep crawling allowed so search engines can read the directive.
 
 - The homepage mission headline wraps between whole words while its letters reveal on scroll. The browser reflows it when the screen width changes.
 
